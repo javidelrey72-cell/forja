@@ -4,7 +4,7 @@
 
 App web instalable (PWA) para registrar entrenos de gimnasio en el iPhone. Rutinas ilimitadas, funciona sin conexión y guarda los datos solo en el móvil (IndexedDB), sin cuenta ni servidor.
 
-Sin dependencias ni paso de compilación: HTML, CSS y JavaScript.
+Sin dependencias ni paso de compilación: HTML, CSS y JavaScript. La misma app se empaqueta como **app de iPhone** con [Capacitor](https://capacitorjs.com) (carpeta `ios/`, ver más abajo).
 
 | Archivo | Qué es |
 |---|---|
@@ -19,6 +19,10 @@ Sin dependencias ni paso de compilación: HTML, CSS y JavaScript.
 | `styles.css` | Diseño neutro (modo oscuro por defecto) |
 | `sw.js` | Service worker (modo offline) |
 | `manifest.webmanifest`, `icons/` | Instalación en la pantalla de inicio |
+| `native.js` | Funciones de la app de iPhone (avisos, vibración, pantalla encendida, compartir); en la web no hace nada |
+| `ios/` | Proyecto de Xcode de la app de iPhone |
+| `package.json`, `capacitor.config.json`, `scripts/` | Configuración de Capacitor |
+| `node_modules/@capacitor*/…` | Solo los plugins que Xcode necesita (se guardan para no tener que instalar nada) |
 
 ## Probar en el ordenador
 
@@ -32,7 +36,32 @@ Abre http://localhost:8000.
 
 1. Cambia los archivos.
 2. En `sw.js`, sube el número de `VERSION` (p. ej. `forja-v1.0.1`); sin esto, los iPhone siguen usando la versión guardada.
-3. Sube los cambios a `main` y copia `main` en la rama `gh-pages` (`git push origin main:gh-pages`): GitHub Pages publica esa rama en un par de minutos. Al abrir la app aparecerá «Nueva versión disponible · Toca para actualizar». Tus datos no se tocan.
+3. Si cambias la web, ejecuta también `npm run ios` para que la app de iPhone lleve los mismos archivos.
+4. Sube los cambios a `main` y copia `main` en la rama `gh-pages` (`git push origin main:gh-pages`): GitHub Pages publica esa rama en un par de minutos. Al abrir la app aparecerá «Nueva versión disponible · Toca para actualizar». Tus datos no se tocan.
+
+## App de iPhone (Xcode)
+
+Necesitas un Mac con Xcode 26 o posterior (Capacitor 8; Xcode 26 pide macOS Sequoia 15.6 o posterior).
+
+1. Abre `ios/App/App.xcodeproj` con Xcode y espera a que termine de descargar los paquetes.
+2. Proyecto **App** → target **App** → **Signing & Capabilities** → **Team**: elige tu cuenta (sirve una cuenta gratuita, *Personal Team*).
+3. Conecta el iPhone, elígelo arriba y pulsa ▶.
+
+Con una cuenta gratuita la app deja de abrir a los 7 días y hay que volver a pulsar ▶; con el Apple Developer Program (de pago) dura un año.
+
+En la app de iPhone, al terminar el descanso llega una notificación aunque la app esté en segundo plano, vibra, la pantalla se mantiene encendida durante el entreno y «Exportar copia» abre la hoja de compartir de iOS.
+
+**Actualizar la app tras cambiar la web** (en un ordenador con Node 22 o posterior):
+
+```bash
+npm install
+```
+
+```bash
+npm run ios
+```
+
+`npm run ios` copia la web a `www/` y la mete en `ios/App/App/public`. Después, en Xcode, pulsa ▶ otra vez.
 
 ## Ilustraciones
 

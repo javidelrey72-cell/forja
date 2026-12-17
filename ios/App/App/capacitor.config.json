@@ -1,0 +1,17 @@
+{
+	"appId": "io.github.javidelrey72.forja",
+	"appName": "Forja",
+	"webDir": "www",
+	"backgroundColor": "#0F0F10",
+	"ios": {
+		"contentInset": "never",
+		"backgroundColor": "#0F0F10"
+	},
+	"packageClassList": [
+		"KeepAwakePlugin",
+		"FilesystemPlugin",
+		"HapticsPlugin",
+		"LocalNotificationsPlugin",
+		"SharePlugin"
+	]
+}

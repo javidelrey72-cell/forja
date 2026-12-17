@@ -1,0 +1,18 @@
+# Carpeta temporal de compilación (npm run build)
+/www/
+
+# Dependencias: solo se guardan los plugins que Xcode necesita para compilar la app de iPhone,
+# así se puede abrir ios/App/App.xcodeproj sin instalar nada más.
+/node_modules/*
+!/node_modules/@capacitor/
+/node_modules/@capacitor/*
+!/node_modules/@capacitor/filesystem/
+!/node_modules/@capacitor/haptics/
+!/node_modules/@capacitor/local-notifications/
+!/node_modules/@capacitor/share/
+!/node_modules/@capacitor-community/
+/node_modules/@capacitor-community/*
+!/node_modules/@capacitor-community/keep-awake/
+/node_modules/**/android/
+
+.DS_Store

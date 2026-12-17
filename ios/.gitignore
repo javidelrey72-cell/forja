@@ -1,0 +1,6 @@
+# Resultados de compilación de Xcode (se regeneran)
+App/build
+App/output
+DerivedData
+xcuserdata
+*.xcuserstate
