@@ -32,7 +32,7 @@ Abre http://localhost:8000.
 
 1. Cambia los archivos.
 2. En `sw.js`, sube el número de `VERSION` (p. ej. `forja-v1.0.1`); sin esto, los iPhone siguen usando la versión guardada.
-3. Sube los cambios a la rama `main`: GitHub Pages publica la web en un par de minutos. Al abrir la app aparecerá «Nueva versión disponible · Toca para actualizar». Tus datos no se tocan.
+3. Sube los cambios a `main` y copia `main` en la rama `gh-pages` (`git push origin main:gh-pages`): GitHub Pages publica esa rama en un par de minutos. Al abrir la app aparecerá «Nueva versión disponible · Toca para actualizar». Tus datos no se tocan.
 
 ## Ilustraciones
 
