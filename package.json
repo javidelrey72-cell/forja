@@ -1,6 +1,6 @@
 {
   "name": "forja",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "private": true,
   "description": "Forja: registro de entrenos. Web (GitHub Pages) y app de iPhone (Capacitor).",
   "scripts": {
